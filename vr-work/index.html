@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>作品リンク集</title>
+    <style>
+      body { margin: 0; padding: 24px 16px 48px; background: #1C1F3A; color: #FFFFFF; font-family: sans-serif; }
+      h1 { margin: 0 0 4px; font-size: 28px; }
+      p { margin: 0 0 20px; color: #DCE1EE; }
+      h2 { margin: 28px 0 12px; font-size: 20px; color: #4CC3D9; }
+      .list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; max-width: 1100px; }
+      a.card { display: block; padding: 18px 20px; border-radius: 14px; background: #FFFFFF; color: #1C1F3A; text-decoration: none; }
+      a.card:hover, a.card:focus { outline: 4px solid #FFC65D; }
+      .name { font-size: 22px; font-weight: bold; }
+      .sub { margin-top: 6px; font-size: 15px; color: #4A5078; }
+    </style>
+  </head>
+  <body>
+    <h1>作品リンク集</h1>
+    <p>ボタンを押すと作品が開きます（Quest ではブラウザの「戻る」でここに戻れます）</p>
+    <h2>サンプル</h2>
+    <div class="list" id="samples"></div>
+    <h2>最終制作</h2>
+    <div class="list" id="works"></div>
+    <script>
+      // 授業のサンプル（このフォルダの中のファイル）
+      const samples = [
+        { name: 'デバイス比較', sub: 'showcase.html ― Quest で VR / AR', url: 'showcase.html' },
+        { name: 'VR でも押せる', sub: 'vr_ready.html ― レーザーで押す', url: 'vr_ready.html' },
+        { name: 'スマホで見回す', sub: 'phone_look.html ― リングを探す', url: 'phone_look.html' },
+        { name: '重さをはかる', sub: 'stats.html?n=1000 ― FPS を見る', url: 'stats.html?n=1000' },
+        { name: 'どこを押しても動くロボット', sub: 'robot_anywhere.html', url: 'robot_anywhere.html' },
+        { name: '等間隔のコンベア', sub: 'conveyor.html', url: 'conveyor.html' },
+      ];
+      // 発表会：ここに「作品名」「作者（ニックネーム）」「URL」を書き足す
+      const works = [
+        // { name: '深夜のピザ工場', sub: 'ニックネーム', url: 'https://ユーザー名.github.io/リポジトリ名/' },
+      ];
+      function show(list, id) {
+        const box = document.getElementById(id);
+        if (list.length === 0) { box.innerHTML = '<p>（まだありません）</p>'; return; }
+        list.forEach(function (w) {
+          const a = document.createElement('a');
+          a.className = 'card';
+          a.href = w.url;
+          a.innerHTML = '<div class="name"></div><div class="sub"></div>';
+          a.querySelector('.name').textContent = w.name;
+          a.querySelector('.sub').textContent = w.sub;
+          box.appendChild(a);
+        });
+      }
+      show(samples, 'samples');
+      show(works, 'works');
+    </script>
+  </body>
+</html>
